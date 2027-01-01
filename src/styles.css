@@ -1,4 +1,4 @@
-/* NEXUS Launcher 0.1.0 */
+/* NEXUS Launcher 0.2.0 */
 
 :root {
     --background: #101116;
@@ -246,4 +246,12 @@ button {
 div.game-card[style] p {
     padding: 0;
     overflow-wrap: anywhere;
+}
+
+
+/* Profile text layout */
+.profile-bio {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
 }
