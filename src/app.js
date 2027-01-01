@@ -1,4 +1,4 @@
-// NEXUS Launcher 0.1.0
+// NEXUS Launcher 0.2.0
 // Main application logic
 
 const pageContent = document.getElementById("page-content");
@@ -20,10 +20,22 @@ let currentPage = "library";
 
 function loadProfile() {
     try {
-        const savedProfile = localStorage.getItem("nexus-profile");
-        return savedProfile
-            ? { ...defaultProfile, ...JSON.parse(savedProfile) }
-            : { ...defaultProfile };
+        const stored = localStorage.getItem("nexus-profile");
+        if (!stored) return { ...defaultProfile };
+
+        const parsed = JSON.parse(stored);
+        return {
+            ...defaultProfile,
+            displayName: typeof parsed.displayName === "string"
+                ? parsed.displayName.slice(0, 24)
+                : defaultProfile.displayName,
+            bio: typeof parsed.bio === "string"
+                ? parsed.bio.slice(0, 160)
+                : defaultProfile.bio,
+            accent: typeof parsed.accent === "string" && /^#[0-9a-fA-F]{6}$/.test(parsed.accent)
+                ? parsed.accent
+                : defaultProfile.accent
+        };
     } catch (error) {
         console.error("Could not load profile:", error);
         return { ...defaultProfile };
@@ -119,7 +131,7 @@ function showProfiles() {
                 ${escapeHTML(profile.displayName)}
             </h2>
 
-            <p style="margin-bottom: 15px;">
+            <p class="profile-bio" style="margin-bottom: 15px;">
                 ${escapeHTML(profile.bio)}
             </p>
 
@@ -190,6 +202,11 @@ function showCustomize() {
 
         if (!name) {
             showNotification("Display name cannot be empty.");
+            return;
+        }
+
+        if (!/^#[0-9a-fA-F]{6}$/.test(accent)) {
+            showNotification("Please choose a valid accent colour.");
             return;
         }
 
@@ -319,4 +336,4 @@ window.addEventListener("beforeunload", event => {
     event.returnValue = "";
 });
 
-console.log("NEXUS Launcher 0.1.0 initialized.");
+console.log("NEXUS Launcher 0.2.0 initialized.");
