@@ -1,14 +1,13 @@
-# Rust
+# Rust build output
 /target/
 /src-tauri/target/
 **/*.rs.bk
-Cargo.lock
 
 # Tauri build output
 /dist/
 /build/
 
-# Node.js (if added later)
+# Node.js
 /node_modules/
 /.npm/
 
