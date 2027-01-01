@@ -228,3 +228,22 @@ button {
         font-size: 16px;
     }
 }
+
+/* PROFILE AND ACCESSIBILITY FIXES */
+:root {
+    --accent-foreground: #ffffff;
+}
+
+.nav-button.active {
+    color: var(--accent-foreground);
+}
+
+#page-content div.game-card[style]:hover {
+    transform: none;
+    border-color: var(--border);
+}
+
+div.game-card[style] p {
+    padding: 0;
+    overflow-wrap: anywhere;
+}
