@@ -131,7 +131,7 @@ function applyAccent(accent) {
 
     document.documentElement.style.setProperty(
         "--accent-foreground",
-        luminance > 0.42 ? "#101116" : "#ffffff"
+        luminance > 0.19 ? "#101116" : "#ffffff"
     );
 }
 
@@ -301,10 +301,6 @@ function showCustomize() {
         applyAccent(accent);
         saveProfile();
 
-        if (currentPage === "customize") {
-            // Keep the editor open after saving.
-            savedProfile = { ...profile };
-        }
     });
 }
 
