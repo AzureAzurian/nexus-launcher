@@ -211,6 +211,16 @@ button {
     background: var(--accent);
     color: var(--accent-foreground);
     font-weight: 800;
+    overflow: hidden;
+}
+
+.user-avatar img,
+.profile-avatar img,
+.game-placeholder img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 /* PAGE HEADERS */
@@ -300,6 +310,7 @@ button {
     font-size: 18px;
     font-weight: 800;
     letter-spacing: 3px;
+    overflow: hidden;
 }
 
 .game-details {
@@ -344,6 +355,7 @@ button {
     color: var(--accent-foreground);
     font-size: 24px;
     font-weight: 900;
+    overflow: hidden;
 }
 
 .profile-header h2 {

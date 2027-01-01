@@ -3,6 +3,10 @@
 
 "use strict";
 
+import placeholderImage from "./assets/image-placeholder.webp";
+
+const PLACEHOLDER_IMAGE = placeholderImage;
+
 const pageContent = document.getElementById("page-content");
 const pageTitle = document.getElementById("page-title");
 const userName = document.getElementById("user-name");
@@ -87,8 +91,7 @@ function escapeHTML(value) {
 function updateUserIndicator() {
     userName.textContent = profile.displayName || "Guest";
 
-    userAvatar.textContent =
-        (profile.displayName.trim()[0] || "N").toUpperCase();
+    userAvatar.innerHTML = `<img src="${PLACEHOLDER_IMAGE}" alt="Profile image placeholder">`;
 }
 
 // NOTIFICATIONS
@@ -160,7 +163,7 @@ function showLibrary() {
 
         <div class="game-grid">
             <article class="game-card">
-                <div class="game-placeholder">GAME 01</div>
+                <div class="game-placeholder"><img src="${PLACEHOLDER_IMAGE}" alt="Game cover placeholder"></div>
                 <div class="game-details">
                     <h3>Sample Game</h3>
                     <p>Example library entry</p>
@@ -184,9 +187,7 @@ function showProfiles() {
         <div class="profile-card">
             <div class="profile-header">
                 <div class="profile-avatar">
-                    ${escapeHTML(
-                        (profile.displayName.trim()[0] || "N").toUpperCase()
-                    )}
+                    <img src="${PLACEHOLDER_IMAGE}" alt="Profile image placeholder">
                 </div>
 
                 <div>
