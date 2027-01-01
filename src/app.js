@@ -1,4 +1,4 @@
-// NEXUS Launcher 0.2.0
+// NEXUS Launcher 0.2.1
 // Main application logic
 
 "use strict";
@@ -64,6 +64,8 @@ function saveProfile() {
         showNotification("Profile saved successfully.");
     } catch (error) {
         console.error("Profile saving failed:", error);
+        profile = { ...savedProfile };
+        applyAccent(savedProfile.accent);
         showNotification("Could not save your profile.");
     }
 }
@@ -196,7 +198,7 @@ function showProfiles() {
             <div class="profile-bio">${escapeHTML(profile.bio)}</div>
 
             <div class="profile-footer">
-                Local profile · NEXUS Launcher 0.2.0
+                Local profile · NEXUS Launcher 0.2.1
             </div>
         </div>
 
@@ -405,7 +407,7 @@ function initializeApp() {
 
     navigateTo("library");
 
-    console.log("NEXUS Launcher 0.2.0 initialized.");
+    console.log("NEXUS Launcher 0.2.1 initialized.");
 }
 
 window.addEventListener("beforeunload", event => {
