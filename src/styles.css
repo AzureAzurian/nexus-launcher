@@ -351,6 +351,10 @@ button {
     font-size: 19px;
 }
 
+.profile-header h2 {
+    overflow-wrap: anywhere;
+}
+
 .profile-tag {
     color: var(--muted);
     font-size: 12px;
@@ -599,7 +603,4 @@ button {
         padding: 17px;
     }
 
-    .sidebar-footer {
-        padding-left: 3px;
-    }
 }
