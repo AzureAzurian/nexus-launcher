@@ -1,222 +1,75 @@
-// NEXUS Launcher 0.1.0
+// NEXUS Launcher 0.2.0
 // Main application logic
+
+"use strict";
 
 const pageContent = document.getElementById("page-content");
 const pageTitle = document.getElementById("page-title");
+const userName = document.getElementById("user-name");
+const userAvatar = document.querySelector(".user-avatar");
 const navigationButtons = document.querySelectorAll(".nav-button");
 
-// Default profile
+const STORAGE_KEY = "nexus-profile";
+
 const defaultProfile = {
-    username: "Guest",
     displayName: "NEXUS User",
     bio: "Welcome to my NEXUS profile.",
     accent: "#5865f2"
 };
 
-// Load saved profile or use default
 let profile = loadProfile();
 let savedProfile = { ...profile };
 let currentPage = "library";
+let notificationTimeout = null;
+
+// PROFILE STORAGE
 
 function loadProfile() {
     try {
-        const savedProfile = localStorage.getItem("nexus-profile");
-        return savedProfile
-            ? { ...defaultProfile, ...JSON.parse(savedProfile) }
-            : { ...defaultProfile };
+        const stored = localStorage.getItem(STORAGE_KEY);
+
+        if (!stored) {
+            return { ...defaultProfile };
+        }
+
+        const parsed = JSON.parse(stored);
+
+        return {
+            displayName: typeof parsed.displayName === "string"
+                ? parsed.displayName.slice(0, 24)
+                : defaultProfile.displayName,
+
+            bio: typeof parsed.bio === "string"
+                ? parsed.bio.slice(0, 160)
+                : defaultProfile.bio,
+
+            accent: typeof parsed.accent === "string" &&
+                /^#[0-9a-fA-F]{6}$/.test(parsed.accent)
+                ? parsed.accent
+                : defaultProfile.accent
+        };
     } catch (error) {
-        console.error("Could not load profile:", error);
+        console.error("Profile loading failed:", error);
         return { ...defaultProfile };
     }
 }
 
-// Save profile locally
 function saveProfile() {
     try {
-        localStorage.setItem("nexus-profile", JSON.stringify(profile));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+
         savedProfile = { ...profile };
+
         updateUserIndicator();
-        showNotification("Profile saved successfully!");
+        showNotification("Profile saved successfully.");
     } catch (error) {
-        console.error("Could not save profile:", error);
-        showNotification("Could not save profile.");
+        console.error("Profile saving failed:", error);
+        showNotification("Could not save your profile.");
     }
 }
 
-// Update username in the top bar
-function updateUserIndicator() {
-    const indicator = document.querySelector(".user-indicator");
+// SECURITY
 
-    if (indicator) {
-        indicator.textContent = profile.displayName || "Guest";
-    }
-}
-
-// Notifications
-function showNotification(message) {
-    let notification = document.getElementById("nexus-notification");
-
-    if (!notification) {
-        notification = document.createElement("div");
-        notification.id = "nexus-notification";
-        notification.style.cssText = `
-            position: fixed;
-            bottom: 25px;
-            right: 25px;
-            background: #252936;
-            color: white;
-            border: 1px solid var(--accent);
-            padding: 14px 20px;
-            border-radius: 9px;
-            z-index: 1000;
-            font-size: 14px;
-        `;
-
-        document.body.appendChild(notification);
-    }
-
-    notification.textContent = message;
-    notification.style.display = "block";
-
-    clearTimeout(notification.timeout);
-    notification.timeout = setTimeout(() => {
-        notification.style.display = "none";
-    }, 2500);
-}
-
-// PAGE: LIBRARY
-function showLibrary() {
-    pageTitle.textContent = "Game Library";
-
-    pageContent.innerHTML = `
-        <h1>Your Library</h1>
-        <p>Your games, all in one place.</p>
-
-        <div class="game-grid">
-            <div class="game-card">
-                <div class="game-placeholder">GAME 01</div>
-                <h3>Sample Game</h3>
-                <p>Example library entry</p>
-            </div>
-        </div>
-
-        <p style="margin-top: 25px; color: #9296a5;">
-            Your library is currently using sample data.
-        </p>
-    `;
-}
-
-// PAGE: PROFILES
-function showProfiles() {
-    pageTitle.textContent = "Profiles";
-
-    pageContent.innerHTML = `
-        <h1>NEXUS Profiles</h1>
-        <p>Discover gaming identities.</p>
-
-        <div class="game-card" style="max-width: 380px; padding: 22px;">
-            <h2 style="margin-bottom: 12px;">
-                ${escapeHTML(profile.displayName)}
-            </h2>
-
-            <p style="margin-bottom: 15px;">
-                ${escapeHTML(profile.bio)}
-            </p>
-
-            <span style="color: var(--muted); font-size: 13px;">
-                Local profile preview
-            </span>
-        </div>
-
-        <p style="margin-top: 25px; color: #9296a5;">
-            Public online profiles are not available yet.
-        </p>
-    `;
-}
-
-// PAGE: CUSTOMIZE
-function showCustomize() {
-    pageTitle.textContent = "Customize Profile";
-
-    pageContent.innerHTML = `
-        <h1>Customize your profile</h1>
-        <p>Make your NEXUS identity your own.</p>
-
-        <div class="game-card" style="max-width: 480px; padding: 24px;">
-
-            <label for="display-name">Display name</label>
-            <input
-                id="display-name"
-                type="text"
-                maxlength="24"
-                value="${escapeHTML(profile.displayName)}"
-                style="${inputStyle}"
-            >
-
-            <label for="profile-bio">Bio</label>
-            <textarea
-                id="profile-bio"
-                maxlength="160"
-                rows="4"
-                style="${inputStyle}"
-            >${escapeHTML(profile.bio)}</textarea>
-
-            <label for="profile-accent">Accent colour</label>
-            <input
-                id="profile-accent"
-                type="color"
-                value="${profile.accent}"
-                style="width: 100%; height: 45px; margin: 10px 0 20px;"
-            >
-
-            <button
-                id="save-profile"
-                class="nav-button active"
-                style="width: 100%; text-align: center;"
-            >
-                Save changes
-            </button>
-        </div>
-    `;
-
-    document.getElementById("profile-accent").addEventListener("input", event => {
-        applyAccent(event.target.value);
-    });
-
-    document.getElementById("save-profile").addEventListener("click", () => {
-        const name = document.getElementById("display-name").value.trim();
-        const bio = document.getElementById("profile-bio").value.trim();
-        const accent = document.getElementById("profile-accent").value;
-
-        if (!name) {
-            showNotification("Display name cannot be empty.");
-            return;
-        }
-
-        profile.displayName = name;
-        profile.bio = bio;
-        profile.accent = accent;
-
-        applyAccent(accent);
-        saveProfile();
-    });
-}
-
-// Input styling
-const inputStyle = `
-    display: block;
-    width: 100%;
-    background: #101116;
-    color: #f5f5f7;
-    border: 1px solid #292d38;
-    border-radius: 8px;
-    padding: 12px;
-    margin: 10px 0 20px;
-    font: inherit;
-    resize: vertical;
-`;
-
-// Prevent profile text from being interpreted as HTML
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, character => ({
         "&": "&amp;",
@@ -227,13 +80,244 @@ function escapeHTML(value) {
     })[character]);
 }
 
-// Navigation
+// USER INDICATOR
+
+function updateUserIndicator() {
+    userName.textContent = profile.displayName || "Guest";
+
+    userAvatar.textContent =
+        (profile.displayName.trim()[0] || "N").toUpperCase();
+}
+
+// NOTIFICATIONS
+
+function showNotification(message) {
+    const notification = document.getElementById("nexus-notification");
+
+    notification.textContent = message;
+    notification.classList.add("visible");
+
+    clearTimeout(notificationTimeout);
+
+    notificationTimeout = setTimeout(() => {
+        notification.classList.remove("visible");
+    }, 2500);
+}
+
+// ACCENT COLOR
+
+function applyAccent(accent) {
+    if (!/^#[0-9a-fA-F]{6}$/.test(accent)) {
+        accent = defaultProfile.accent;
+    }
+
+    document.documentElement.style.setProperty("--accent", accent);
+
+    const hex = accent.slice(1);
+
+    const r = parseInt(hex.slice(0, 2), 16) / 255;
+    const g = parseInt(hex.slice(2, 4), 16) / 255;
+    const b = parseInt(hex.slice(4, 6), 16) / 255;
+
+    const linear = value =>
+        value <= 0.04045
+            ? value / 12.92
+            : Math.pow((value + 0.055) / 1.055, 2.4);
+
+    const luminance =
+        0.2126 * linear(r) +
+        0.7152 * linear(g) +
+        0.0722 * linear(b);
+
+    document.documentElement.style.setProperty(
+        "--accent-foreground",
+        luminance > 0.42 ? "#101116" : "#ffffff"
+    );
+}
+
+// LIBRARY PAGE
+
+function showLibrary() {
+    pageTitle.textContent = "Game Library";
+
+    pageContent.innerHTML = `
+        <div class="page-heading">
+            <h1>Your Library</h1>
+            <p>Your games, all in one place.</p>
+        </div>
+
+        <div class="library-banner">
+            <div>
+                <h2>Welcome to NEXUS.</h2>
+                <p>Your personal gaming workspace starts here.</p>
+            </div>
+            <div class="banner-mark">N</div>
+        </div>
+
+        <div class="content-label">YOUR COLLECTION</div>
+
+        <div class="game-grid">
+            <article class="game-card">
+                <div class="game-placeholder">GAME 01</div>
+                <div class="game-details">
+                    <h3>Sample Game</h3>
+                    <p>Example library entry</p>
+                </div>
+            </article>
+        </div>
+    `;
+}
+
+// PROFILES PAGE
+
+function showProfiles() {
+    pageTitle.textContent = "Profiles";
+
+    pageContent.innerHTML = `
+        <div class="page-heading">
+            <h1>NEXUS Profiles</h1>
+            <p>Your gaming identity, all in one place.</p>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    ${escapeHTML(
+                        (profile.displayName.trim()[0] || "N").toUpperCase()
+                    )}
+                </div>
+
+                <div>
+                    <h2>${escapeHTML(profile.displayName)}</h2>
+                    <div class="profile-tag">NEXUS Member</div>
+                </div>
+            </div>
+
+            <div class="profile-bio">${escapeHTML(profile.bio)}</div>
+
+            <div class="profile-footer">
+                Local profile · NEXUS Launcher 0.2.0
+            </div>
+        </div>
+
+        <p style="margin-top: 24px; color: var(--muted); font-size: 13px;">
+            Online profiles and social features are planned for a future release.
+        </p>
+    `;
+}
+
+// CUSTOMIZE PAGE
+
+function showCustomize() {
+    pageTitle.textContent = "Customize Profile";
+
+    pageContent.innerHTML = `
+        <div class="page-heading">
+            <h1>Customize your profile</h1>
+            <p>Make your NEXUS identity your own.</p>
+        </div>
+
+        <div class="settings-card">
+            <h2>Profile settings</h2>
+
+            <div class="form-group">
+                <label for="display-name">Display name</label>
+                <input
+                    id="display-name"
+                    type="text"
+                    maxlength="24"
+                    autocomplete="off"
+                    value="${escapeHTML(profile.displayName)}"
+                    placeholder="Enter your display name"
+                >
+                <div class="form-hint">Maximum 24 characters.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="profile-bio">Biography</label>
+                <textarea
+                    id="profile-bio"
+                    maxlength="160"
+                    placeholder="Tell people about yourself..."
+                >${escapeHTML(profile.bio)}</textarea>
+                <div class="form-hint">Maximum 160 characters.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="profile-accent">Accent colour</label>
+
+                <div class="color-control">
+                    <input
+                        id="profile-accent"
+                        type="color"
+                        value="${profile.accent}"
+                    >
+                    <span class="color-value" id="color-value">
+                        ${profile.accent.toUpperCase()}
+                    </span>
+                </div>
+            </div>
+
+            <button id="save-profile" class="primary-button">
+                Save changes
+            </button>
+        </div>
+    `;
+
+    const accentInput = document.getElementById("profile-accent");
+    const colorValue = document.getElementById("color-value");
+
+    accentInput.addEventListener("input", event => {
+        applyAccent(event.target.value);
+        colorValue.textContent = event.target.value.toUpperCase();
+    });
+
+    document.getElementById("save-profile").addEventListener("click", () => {
+        const name = document.getElementById("display-name").value.trim();
+        const bio = document.getElementById("profile-bio").value.trim();
+        const accent = accentInput.value;
+
+        if (!name) {
+            showNotification("Display name cannot be empty.");
+            return;
+        }
+
+        if (name.length > 24 || bio.length > 160) {
+            showNotification("One of your fields is too long.");
+            return;
+        }
+
+        if (!/^#[0-9a-fA-F]{6}$/.test(accent)) {
+            showNotification("Invalid accent colour.");
+            return;
+        }
+
+        profile = {
+            displayName: name,
+            bio,
+            accent
+        };
+
+        applyAccent(accent);
+        saveProfile();
+
+        if (currentPage === "customize") {
+            // Keep the editor open after saving.
+            savedProfile = { ...profile };
+        }
+    });
+}
+
+// UNSAVED CHANGES
+
 function getCustomizeDraft() {
     const nameField = document.getElementById("display-name");
     const bioField = document.getElementById("profile-bio");
     const accentField = document.getElementById("profile-accent");
 
-    if (!nameField || !bioField || !accentField) return null;
+    if (!nameField || !bioField || !accentField) {
+        return null;
+    }
 
     return {
         displayName: nameField.value.trim(),
@@ -243,40 +327,48 @@ function getCustomizeDraft() {
 }
 
 function hasUnsavedChanges() {
-    if (currentPage !== "customize") return false;
+    if (currentPage !== "customize") {
+        return false;
+    }
+
     const draft = getCustomizeDraft();
-    return !!draft && (
+
+    if (!draft) {
+        return false;
+    }
+
+    return (
         draft.displayName !== savedProfile.displayName ||
         draft.bio !== savedProfile.bio ||
         draft.accent !== savedProfile.accent
     );
 }
 
-function applyAccent(accent) {
-    document.documentElement.style.setProperty("--accent", accent);
-    const hex = accent.replace("#", "");
-    const r = parseInt(hex.slice(0, 2), 16) / 255;
-    const g = parseInt(hex.slice(2, 4), 16) / 255;
-    const b = parseInt(hex.slice(4, 6), 16) / 255;
-    const linear = value => value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
-    const luminance = 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
-    document.documentElement.style.setProperty(
-        "--accent-foreground",
-        luminance > 0.42 ? "#101116" : "#ffffff"
-    );
-}
+// NAVIGATION
 
-// Navigation
 function navigateTo(page) {
-    if (page === currentPage) return;
+    if (!["library", "profiles", "customize"].includes(page)) {
+        return;
+    }
+
+    if (page === currentPage) {
+        return;
+    }
 
     if (hasUnsavedChanges()) {
-        const discard = window.confirm("You have unsaved profile changes. Discard them?");
-        if (!discard) return;
+        const discard = window.confirm(
+            "You have unsaved profile changes. Discard them?"
+        );
+
+        if (!discard) {
+            return;
+        }
+
         applyAccent(savedProfile.accent);
     }
 
     currentPage = page;
+
     navigationButtons.forEach(button => {
         button.classList.toggle(
             "active",
@@ -296,11 +388,10 @@ function navigateTo(page) {
         case "customize":
             showCustomize();
             break;
-
-        default:
-            showLibrary();
     }
 }
+
+// NAVIGATION EVENTS
 
 navigationButtons.forEach(button => {
     button.addEventListener("click", () => {
@@ -308,15 +399,26 @@ navigationButtons.forEach(button => {
     });
 });
 
-// Initialize application
-applyAccent(profile.accent);
-updateUserIndicator();
-navigateTo("library");
+// INITIALIZE
+
+function initializeApp() {
+    applyAccent(profile.accent);
+    updateUserIndicator();
+
+    currentPage = "";
+
+    navigateTo("library");
+
+    console.log("NEXUS Launcher 0.2.0 initialized.");
+}
 
 window.addEventListener("beforeunload", event => {
-    if (!hasUnsavedChanges()) return;
+    if (!hasUnsavedChanges()) {
+        return;
+    }
+
     event.preventDefault();
     event.returnValue = "";
 });
 
-console.log("NEXUS Launcher 0.1.0 initialized.");
+initializeApp();
