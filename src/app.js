@@ -15,6 +15,8 @@ const defaultProfile = {
 
 // Load saved profile or use default
 let profile = loadProfile();
+let savedProfile = { ...profile };
+let currentPage = "library";
 
 function loadProfile() {
     try {
@@ -32,6 +34,7 @@ function loadProfile() {
 function saveProfile() {
     try {
         localStorage.setItem("nexus-profile", JSON.stringify(profile));
+        savedProfile = { ...profile };
         updateUserIndicator();
         showNotification("Profile saved successfully!");
     } catch (error) {
@@ -62,7 +65,7 @@ function showNotification(message) {
             right: 25px;
             background: #252936;
             color: white;
-            border: 1px solid #5865f2;
+            border: 1px solid var(--accent);
             padding: 14px 20px;
             border-radius: 9px;
             z-index: 1000;
@@ -176,6 +179,10 @@ function showCustomize() {
         </div>
     `;
 
+    document.getElementById("profile-accent").addEventListener("input", event => {
+        applyAccent(event.target.value);
+    });
+
     document.getElementById("save-profile").addEventListener("click", () => {
         const name = document.getElementById("display-name").value.trim();
         const bio = document.getElementById("profile-bio").value.trim();
@@ -190,8 +197,7 @@ function showCustomize() {
         profile.bio = bio;
         profile.accent = accent;
 
-        document.documentElement.style.setProperty("--accent", accent);
-
+        applyAccent(accent);
         saveProfile();
     });
 }
@@ -222,7 +228,55 @@ function escapeHTML(value) {
 }
 
 // Navigation
+function getCustomizeDraft() {
+    const nameField = document.getElementById("display-name");
+    const bioField = document.getElementById("profile-bio");
+    const accentField = document.getElementById("profile-accent");
+
+    if (!nameField || !bioField || !accentField) return null;
+
+    return {
+        displayName: nameField.value.trim(),
+        bio: bioField.value.trim(),
+        accent: accentField.value
+    };
+}
+
+function hasUnsavedChanges() {
+    if (currentPage !== "customize") return false;
+    const draft = getCustomizeDraft();
+    return !!draft && (
+        draft.displayName !== savedProfile.displayName ||
+        draft.bio !== savedProfile.bio ||
+        draft.accent !== savedProfile.accent
+    );
+}
+
+function applyAccent(accent) {
+    document.documentElement.style.setProperty("--accent", accent);
+    const hex = accent.replace("#", "");
+    const r = parseInt(hex.slice(0, 2), 16) / 255;
+    const g = parseInt(hex.slice(2, 4), 16) / 255;
+    const b = parseInt(hex.slice(4, 6), 16) / 255;
+    const linear = value => value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+    const luminance = 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+    document.documentElement.style.setProperty(
+        "--accent-foreground",
+        luminance > 0.42 ? "#101116" : "#ffffff"
+    );
+}
+
+// Navigation
 function navigateTo(page) {
+    if (page === currentPage) return;
+
+    if (hasUnsavedChanges()) {
+        const discard = window.confirm("You have unsaved profile changes. Discard them?");
+        if (!discard) return;
+        applyAccent(savedProfile.accent);
+    }
+
+    currentPage = page;
     navigationButtons.forEach(button => {
         button.classList.toggle(
             "active",
@@ -255,8 +309,14 @@ navigationButtons.forEach(button => {
 });
 
 // Initialize application
-document.documentElement.style.setProperty("--accent", profile.accent);
+applyAccent(profile.accent);
 updateUserIndicator();
 navigateTo("library");
+
+window.addEventListener("beforeunload", event => {
+    if (!hasUnsavedChanges()) return;
+    event.preventDefault();
+    event.returnValue = "";
+});
 
 console.log("NEXUS Launcher 0.1.0 initialized.");
