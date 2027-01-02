@@ -306,4 +306,14 @@ window.addEventListener("beforeunload", event => {
     event.returnValue = "";
 });
 
-initializeApp();
+try {
+    initializeApp();
+    const startupScreen = document.getElementById("startup-screen");
+    if (startupScreen && startupScreen.dataset.state !== "error") {
+        startupScreen.classList.add("is-ready");
+        startupScreen.setAttribute("aria-hidden", "true");
+    }
+} catch (error) {
+    console.error("NEXUS Link startup failed:", error);
+    window.__nexusStartupError?.("NEXUS Link couldn't finish starting. Please restart the application.");
+}
