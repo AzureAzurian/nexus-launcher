@@ -99,6 +99,10 @@ jobs:
       - name: Build Windows installers
         run: npm run tauri -- build --bundles nsis,msi
 
+      - name: Install, launch, and uninstall Windows packages
+        shell: pwsh
+        run: ./scripts/windows-installer-smoke.ps1
+
       - name: Upload Windows installers
         uses: actions/upload-artifact@v6
         with:
