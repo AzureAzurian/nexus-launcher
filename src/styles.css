@@ -1005,21 +1005,21 @@ button {
     --surface: #f7f9fd;
     --sidebar: #eef2f9;
 }
-:root[data-card-frame="none"] .game-card { border-color: transparent; }
-:root[data-card-frame="thin"] .game-card { border: 1px solid var(--border); }
-:root[data-card-frame="bold"] .game-card { border: 2px solid var(--accent); }
-:root[data-card-frame="glow"] .game-card { border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent), 0 8px 28px color-mix(in srgb, var(--accent) 20%, transparent); }
-:root[data-corner-style="square"] .game-card,
+:root[data-card-frame="none"] .game-card, :root[data-card-frame="none"] .preview-card { border-color: transparent; }
+:root[data-card-frame="thin"] .game-card, :root[data-card-frame="thin"] .preview-card { border: 1px solid var(--border); }
+:root[data-card-frame="bold"] .game-card, :root[data-card-frame="bold"] .preview-card { border: 2px solid var(--accent); }
+:root[data-card-frame="glow"] .game-card, :root[data-card-frame="glow"] .preview-card { border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent), 0 8px 28px color-mix(in srgb, var(--accent) 20%, transparent); }
+:root[data-corner-style="square"] .game-card, :root[data-corner-style="square"] .preview-card,
 :root[data-corner-style="square"] .settings-card,
 :root[data-corner-style="square"] .profile-card,
 :root[data-corner-style="square"] .library-banner,
 :root[data-corner-style="square"] .primary-button,
 :root[data-corner-style="square"] .secondary-button { border-radius: 2px; }
-:root[data-corner-style="soft"] .game-card,
+:root[data-corner-style="soft"] .game-card, :root[data-corner-style="soft"] .preview-card,
 :root[data-corner-style="soft"] .settings-card,
 :root[data-corner-style="soft"] .profile-card,
 :root[data-corner-style="soft"] .library-banner { border-radius: 12px; }
-:root[data-corner-style="round"] .game-card,
+:root[data-corner-style="round"] .game-card, :root[data-corner-style="round"] .preview-card,
 :root[data-corner-style="round"] .settings-card,
 :root[data-corner-style="round"] .profile-card,
 :root[data-corner-style="round"] .library-banner { border-radius: 22px; }
