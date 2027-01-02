@@ -535,16 +535,36 @@ button {
 }
 
 @media (max-width: 520px) {
+    .app {
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
     .sidebar {
-        width: 125px;
-        padding: 18px 7px;
+        width: 100%;
+        min-width: 0;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 14px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
     }
 
     .brand {
-        flex-direction: column;
-        align-items: flex-start;
-        margin-bottom: 38px;
-        padding-left: 5px;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+        margin: 0;
+        padding: 0;
+    }
+
+    .brand-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 19px;
     }
 
     .brand-name {
@@ -556,63 +576,143 @@ button {
         font-size: 7px;
     }
 
-    .section-label {
-        padding-left: 5px;
-        font-size: 8px;
+    .nav-section {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .section-label,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        justify-content: flex-end;
+        gap: 4px;
     }
 
     .nav-button {
-        gap: 7px;
-        padding: 12px 7px;
-        font-size: 12px;
+        flex: 1;
+        justify-content: center;
+        gap: 5px;
+        min-width: 0;
+        padding: 10px 6px;
+        font-size: 11px;
+        white-space: nowrap;
     }
 
     .nav-icon {
+        width: auto;
         font-size: 15px;
     }
 
     .main-content {
-        padding: 20px 13px;
+        width: 100%;
+        min-width: 0;
+        padding: 18px 14px;
     }
 
     .topbar {
-        align-items: flex-start;
-        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-bottom: 18px;
+        margin-bottom: 25px;
+    }
+
+    .topbar > div:first-child {
+        min-width: 0;
     }
 
     .topbar h2 {
         font-size: 17px;
+        overflow-wrap: anywhere;
     }
 
     .user-indicator {
+        max-width: 100%;
         gap: 6px;
         padding: 6px 8px;
         font-size: 10px;
     }
 
+    .user-indicator span {
+        overflow-wrap: anywhere;
+    }
+
     .user-avatar {
         width: 22px;
         height: 22px;
+        flex-shrink: 0;
     }
 
     .page-heading h1 {
         font-size: 24px;
+        overflow-wrap: anywhere;
     }
 
     .library-banner {
         padding: 18px;
     }
 
+    .library-banner h2 {
+        font-size: 18px;
+    }
+
     .banner-mark {
+        flex-shrink: 0;
         font-size: 32px;
     }
 
     .game-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .settings-card {
+    .settings-card,
+    .profile-card {
+        width: 100%;
+        min-width: 0;
         padding: 17px;
     }
 
+    .form-group input[type="text"],
+    .form-group textarea {
+        min-width: 0;
+    }
+
+    #nexus-notification {
+        right: 14px;
+        bottom: 14px;
+        max-width: calc(100vw - 28px);
+    }
+}
+
+@media (max-width: 360px) {
+    .sidebar {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .nav-section {
+        flex-basis: 100%;
+    }
+
+    .sidebar nav {
+        justify-content: stretch;
+    }
+
+    .nav-button {
+        font-size: 10px;
+        padding: 9px 4px;
+    }
+
+    .main-content {
+        padding-right: 11px;
+        padding-left: 11px;
+    }
+
+    .user-indicator {
+        margin-left: auto;
+    }
 }
