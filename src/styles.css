@@ -972,3 +972,22 @@ button {
     :root[data-library-view="list"] .game-placeholder { width: 105px; flex-basis: 105px; }
     .settings-actions { flex-direction: column; }
 }
+
+/* Grid layout for the 0.3.0 collection container. */
+.game-collection.grid-view {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 18px;
+}
+
+@media (max-width: 750px) {
+    .game-collection.grid-view {
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .game-collection.grid-view {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
