@@ -19,7 +19,7 @@ test("navigates between all primary pages", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Make NEXUS yours" })).toBeVisible();
 
   await page.getByRole("button", { name: /Settings/ }).click();
-  await expect(page.getByRole("heading", { name: "Settings" })).toBeVisible();
+  await expect(page.locator("#page-title")).toHaveText("Settings");
 });
 
 test("saves appearance and library preferences across reloads", async ({ page }) => {
