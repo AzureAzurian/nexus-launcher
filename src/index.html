@@ -4,67 +4,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0b0d12">
-    <meta name="description" content="NEXUS Launcher — your games, your identity, your library.">
-    <title>NEXUS Launcher</title>
+    <meta name="description" content="NEXUS Link — one library. Every game. Your way.">
+    <title>NEXUS Link</title>
     <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
     <div class="app">
         <aside class="sidebar">
             <div class="brand">
-                <div class="brand-icon">N</div>
+                <div class="brand-icon" aria-hidden="true">N</div>
                 <div>
                     <div class="brand-name">NEXUS</div>
-                    <div class="brand-subtitle">GAME LAUNCHER</div>
+                    <div class="brand-subtitle">LINK</div>
                 </div>
             </div>
-
             <div class="nav-section">
                 <span class="section-label">WORKSPACE</span>
-                <nav>
-                    <button class="nav-button active" data-page="library">
-                        <span class="nav-icon">▦</span>
-                        Library
-                    </button>
-                    <button class="nav-button" data-page="profiles">
-                        <span class="nav-icon">◎</span>
-                        Profiles
-                    </button>
-                    <button class="nav-button" data-page="customize">
-                        <span class="nav-icon">⚙</span>
-                        Customize
-                    </button>
+                <nav aria-label="Main navigation">
+                    <button class="nav-button active" data-page="library"><span class="nav-icon">▦</span>Library</button>
+                    <button class="nav-button" data-page="profiles"><span class="nav-icon">◎</span>Profiles</button>
+                    <button class="nav-button" data-page="customize"><span class="nav-icon">◈</span>Customize</button>
+                    <button class="nav-button" data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
                 </nav>
             </div>
-
             <div class="sidebar-bottom">
-                <div class="connection-status">
-                    <span class="status-dot"></span>
-                    Local mode
-                </div>
-                <div class="version-label">NEXUS Launcher 0.2.1</div>
+                <div class="connection-status"><span class="status-dot"></span>Local mode</div>
+                <div class="version-label">NEXUS Link 0.3.0</div>
             </div>
         </aside>
-
         <main class="main-content">
             <header class="topbar">
                 <div>
                     <div class="breadcrumb">NEXUS / WORKSPACE</div>
                     <h2 id="page-title">Game Library</h2>
                 </div>
-
                 <div class="user-indicator">
                     <div class="user-avatar">N</div>
                     <span id="user-name">NEXUS User</span>
                 </div>
             </header>
-
             <section id="page-content"></section>
         </main>
     </div>
-
     <div id="nexus-notification" role="status" aria-live="polite"></div>
-
     <script type="module" src="./app.js"></script>
 </body>
 </html>
