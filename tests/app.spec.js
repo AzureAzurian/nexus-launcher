@@ -83,3 +83,30 @@ test("fits a narrow mobile-sized viewport without horizontal overflow", async ({
   }));
   expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
 });
+
+
+test("startup screen uses the saved theme and dismisses when initialization completes", async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem("nexus-app-settings", JSON.stringify({
+    theme: "light", layout: "sidebar", accent: "#5865f2",
+    libraryView: "grid", coverSize: "medium", spacing: "comfortable", showWelcome: true
+  })));
+  await page.reload();
+
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("#startup-wordmark-light")).toBeVisible();
+  await expect(page.locator("#startup-screen")).toHaveClass(/is-ready/);
+  await expect(page.locator("#startup-screen")).toHaveAttribute("aria-hidden", "true");
+});
+
+test("startup screen reports an application module startup failure", async ({ page }) => {
+  await page.route("**/src/app.js**", route => route.fulfill({
+    status: 200,
+    contentType: "text/javascript",
+    body: 'throw new Error("Simulated startup failure");'
+  }));
+
+  await page.goto("/");
+  await expect(page.locator("#startup-error")).toBeVisible();
+  await expect(page.locator("#startup-error")).toContainText("couldn't start");
+  await expect(page.locator("#startup-screen")).toHaveAttribute("data-state", "error");
+});
