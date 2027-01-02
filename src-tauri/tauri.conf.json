@@ -30,6 +30,7 @@
   "bundle": {
     "active": true,
     "targets": "all",
+    "icon": ["icons/icon.ico"],
     "category": "Game",
     "shortDescription": "An independent all-in-one PC gaming library",
     "longDescription": "NEXUS Link is an independent, customizable PC gaming library for Windows 10 and Windows 11."
