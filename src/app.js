@@ -95,8 +95,8 @@ function showLibrary() {
         <section class="library-banner">
             <div class="banner-copy">
                 <span class="eyebrow">YOUR GAMING SPACE</span>
-                <h2>One library. Every game. Your way.</h2>
-                <p>Your personal gaming workspace starts here.</p>
+                <h2>Welcome to NEXUS.</h2>
+                <p>One library. Every game. Your way.</p>
             </div>
             <img class="welcome-wordmark" src="./assets/wordmark-dark-theme.png" alt="NEXUS Link">
         </section>` : ""}
