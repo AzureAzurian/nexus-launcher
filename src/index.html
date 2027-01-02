@@ -107,8 +107,8 @@
             0%, 80%, 100% { opacity: .28; transform: scale(.78); }
             40% { opacity: 1; transform: scale(1); }
         }
-        :root[data-animations="off"] #startup-screen,
-        :root[data-animations="off"] #startup-screen *,
+        :root[data-animations="off"] #startup-screen { transition: none; }
+        :root[data-animations="off"] #startup-screen .startup-loader span { animation: none; opacity: .7; }
         @media (prefers-reduced-motion: reduce) {
             #startup-screen { transition: none; }
             #startup-screen .startup-loader span { animation: none; opacity: .7; }
