@@ -57,7 +57,7 @@ export function loadSettings() {
         return {
             theme: validChoice(parsed.theme, allowed.theme, DEFAULT_SETTINGS.theme),
             layout: validChoice(parsed.layout, allowed.layout, DEFAULT_SETTINGS.layout),
-            primary: linkPrimaryAccent ? accent : primary,
+            primary: linkPrimaryAccent ? accent : (isHex(parsed.primary) ? parsed.primary : DEFAULT_SETTINGS.primary),
             accent,
             linkPrimaryAccent,
             libraryView: validChoice(parsed.libraryView, allowed.libraryView, DEFAULT_SETTINGS.libraryView),
