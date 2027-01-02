@@ -1,8 +1,8 @@
 [package]
 name = "nexus-launcher"
-version = "0.2.1"
-description = "An independent desktop game launcher"
-authors = ["NEXUS Launcher"]
+version = "0.3.0"
+description = "An independent, customizable PC gaming library"
+authors = ["AzureAzurian"]
 edition = "2021"
 
 [lib]
