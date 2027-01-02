@@ -113,3 +113,56 @@ test("startup screen reports an application module startup failure", async ({ pa
   await expect(page.locator("#startup-error")).toContainText("couldn't start");
   await expect(page.locator("#startup-screen")).toHaveAttribute("data-state", "error");
 });
+
+
+test("primary and accent colors have matching HEX, picker, and named preset controls", async ({ page }) => {
+  await page.getByRole("button", { name: /Customize/ }).click();
+  await expect(page.locator("#setting-link-colors")).not.toBeChecked();
+  for (const key of ["primary", "accent"]) {
+    await expect(page.locator(`#setting-${key}-picker`)).toBeVisible();
+    await expect(page.locator(`#setting-${key}-hex`)).toBeVisible();
+    for (const preset of ["Dark", "Black", "White", "Grey", "Orange", "Red", "Green", "Blue", "Silver", "Purple"]) {
+      await expect(page.locator(`.color-preset[data-color-key="${key}"][aria-label="${preset}"]`)).toHaveCount(1);
+    }
+  }
+});
+
+test("primary and accent remain independent by default and can be linked", async ({ page }) => {
+  await page.getByRole("button", { name: /Customize/ }).click();
+  await page.locator("#setting-primary-hex").fill("#112233");
+  await page.locator("#setting-primary-hex").dispatchEvent("input");
+  await expect(page.locator("#setting-accent-hex")).toHaveValue("#5865F2");
+  await page.locator("#setting-link-colors").check();
+  await expect(page.locator("#setting-primary-hex")).toHaveValue("#5865F2");
+  await page.locator("#setting-accent-hex").fill("#AABBCC");
+  await page.locator("#setting-accent-hex").dispatchEvent("input");
+  await expect(page.locator("#setting-primary-hex")).toHaveValue("#AABBCC");
+  await page.getByRole("button", { name: "Save preferences" }).click();
+  await expect(page.locator("html")).toHaveCSS("--primary", "#aabbcc");
+  await page.reload();
+  await page.getByRole("button", { name: /Customize/ }).click();
+  await expect(page.locator("#setting-link-colors")).toBeChecked();
+  await expect(page.locator("#setting-primary-hex")).toHaveValue("#AABBCC");
+  await expect(page.locator("#setting-accent-hex")).toHaveValue("#AABBCC");
+});
+
+test("customization controls apply live and persist across reloads", async ({ page }) => {
+  await page.getByRole("button", { name: /Customize/ }).click();
+  await page.locator("#setting-frame").selectOption("glow");
+  await page.locator("#setting-corners").selectOption("round");
+  await page.locator("#setting-background").selectOption("gradient");
+  await page.locator("#setting-titles").uncheck();
+  await page.locator("#setting-animations").uncheck();
+  await expect(page.locator("html")).toHaveAttribute("data-card-frame", "glow");
+  await expect(page.locator("html")).toHaveAttribute("data-corner-style", "round");
+  await expect(page.locator("html")).toHaveAttribute("data-background-style", "gradient");
+  await expect(page.locator("html")).toHaveAttribute("data-show-game-titles", "false");
+  await expect(page.locator("html")).toHaveAttribute("data-animations", "off");
+  await page.getByRole("button", { name: "Save preferences" }).click();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-card-frame", "glow");
+  await expect(page.locator("html")).toHaveAttribute("data-corner-style", "round");
+  await expect(page.locator("html")).toHaveAttribute("data-background-style", "gradient");
+  await expect(page.locator("html")).toHaveAttribute("data-show-game-titles", "false");
+  await expect(page.locator("html")).toHaveAttribute("data-animations", "off");
+});
