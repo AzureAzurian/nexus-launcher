@@ -28,8 +28,32 @@ function Test-InstalledApplication {
     }
 
     $appPath = Join-Path $installDir "nexus-launcher.exe"
+
+    if ($InstallerType -eq "MSI" -and -not (Test-Path $appPath)) {
+        # Tauri's MSI may use its own Program Files directory instead of the
+        # NSIS-style custom path. Discover the installed executable.
+        $uninstallRoots = @(
+            "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*",
+            "HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*"
+        )
+        $entry = Get-ItemProperty $uninstallRoots -ErrorAction SilentlyContinue |
+            Where-Object { $_.DisplayName -like "NEXUS Link*" } |
+            Select-Object -First 1
+
+        if ($entry -and $entry.InstallLocation) {
+            $candidate = Join-Path $entry.InstallLocation "nexus-launcher.exe"
+            if (Test-Path $candidate) { $appPath = $candidate }
+        }
+
+        if (-not (Test-Path $appPath)) {
+            $candidate = Get-ChildItem "$env:ProgramFiles" -Filter "nexus-launcher.exe" -File -Recurse -ErrorAction SilentlyContinue |
+                Select-Object -First 1
+            if ($candidate) { $appPath = $candidate.FullName }
+        }
+    }
+
     if (-not (Test-Path $appPath)) {
-        throw "$InstallerType installation completed but the expected app executable was not found at $appPath."
+        throw "$InstallerType installation completed but the app executable could not be located. Checked: $appPath"
     }
 
     Write-Host "==> Launch installed NEXUS Link executable"
