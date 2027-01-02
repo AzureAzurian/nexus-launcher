@@ -1,6 +1,6 @@
 # NEXUS Link — Changelog
 
-## 0.3.0 — In development
+## 0.3.0 — Browser-verified development build
 
 ### Added
 - Application customization page with persistent preferences.
@@ -24,5 +24,7 @@
 - Online accounts, cloud sync, or social features.
 
 ### Verification
-- Repository files and version metadata checked after commit.
-- Browser regression tests and native Windows builds have not yet been run.
+- GitHub Actions run #8 completed successfully.
+- All 7 Playwright Chromium browser regression tests passed.
+- Frontend production build passed.
+- Native Windows installer build and Windows runtime testing remain outstanding.
