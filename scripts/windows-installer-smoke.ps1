@@ -177,7 +177,7 @@ finally {
 
     foreach ($package in $installed) {
         try { Uninstall-Package -Package $package }
-        catch { Write-Error "Uninstall failed for $($package.Type): $_" }
+        catch { Write-Warning "Uninstall failed for $($package.Type): $_" }
     }
 }
 
