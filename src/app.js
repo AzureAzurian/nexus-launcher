@@ -131,6 +131,7 @@ function showProfiles() {
 }
 
 function showProfileEditor() {
+    currentPage = "profile-editor";
     pageTitle.textContent = "Edit Profile";
     pageContent.innerHTML = `
         <div class="page-heading"><h1>Edit your profile</h1><p>Update your local NEXUS identity.</p></div>
@@ -157,13 +158,17 @@ function showProfileEditor() {
             savedProfile = { ...next };
             updateUserIndicator();
             showNotification("Profile saved successfully.");
+            currentPage = "profiles";
             showProfiles();
         } catch (error) {
             console.error("Profile saving failed:", error);
             showNotification("Could not save your profile.");
         }
     });
-    document.getElementById("cancel-profile").addEventListener("click", showProfiles);
+    document.getElementById("cancel-profile").addEventListener("click", () => {
+        currentPage = "profiles";
+        showProfiles();
+    });
 }
 
 function showCustomize() {
