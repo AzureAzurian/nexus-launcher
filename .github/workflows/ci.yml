@@ -99,9 +99,18 @@ jobs:
       - name: Build Windows installers
         run: npm run tauri -- build --bundles nsis,msi
 
-      - name: Install, launch, and uninstall Windows packages
+      - name: Benchmark Windows installer startup and uninstall packages
         shell: pwsh
         run: ./scripts/windows-installer-smoke.ps1
+
+      - name: Upload Windows startup benchmark
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: NEXUS-Link-Windows-Startup-Benchmark
+          path: windows-startup-report.json
+          if-no-files-found: ignore
+          retention-days: 30
 
       - name: Upload Windows installers
         uses: actions/upload-artifact@v6
