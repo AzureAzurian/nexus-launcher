@@ -93,7 +93,10 @@ test("startup screen uses the saved theme and dismisses when initialization comp
   await page.reload();
 
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await expect(page.locator("#startup-wordmark-light")).toBeVisible();
+  await expect.poll(() => page.locator("#startup-wordmark-light").evaluate(image => ({
+    display: getComputedStyle(image).display,
+    loaded: image.complete && image.naturalWidth > 0
+  }))).toEqual({ display: "block", loaded: true });
   await expect(page.locator("#startup-screen")).toHaveClass(/is-ready/);
   await expect(page.locator("#startup-screen")).toHaveAttribute("aria-hidden", "true");
 });
