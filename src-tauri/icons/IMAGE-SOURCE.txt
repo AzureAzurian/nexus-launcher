@@ -1,0 +1,9 @@
+Windows application icon placeholder source
+
+Image: Profile photo placeholder square.svg
+Author: domdomegg
+Source page: https://commons.wikimedia.org/wiki/File:Profile_photo_placeholder_square.svg
+Direct PNG used by CI: https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Profile_photo_placeholder_square.svg/500px-Profile_photo_placeholder_square.svg.png
+License: CC0 1.0 Universal Public Domain Dedication
+
+The Windows CI workflow downloads the PNG and converts it into src-tauri/icons/icon.ico before packaging.
