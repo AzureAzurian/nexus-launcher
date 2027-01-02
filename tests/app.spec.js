@@ -138,7 +138,7 @@ test("primary and accent remain independent by default and can be linked", async
   await page.locator("#setting-accent-hex").dispatchEvent("input");
   await expect(page.locator("#setting-primary-hex")).toHaveValue("#AABBCC");
   await page.getByRole("button", { name: "Save preferences" }).click();
-  await expect(page.locator("html")).toHaveCSS("--primary", "#aabbcc");
+  await expect.poll(() => page.locator("html").evaluate(el => getComputedStyle(el).getPropertyValue("--primary").trim().toLowerCase())).toBe("#aabbcc");
   await page.reload();
   await page.getByRole("button", { name: /Customize/ }).click();
   await expect(page.locator("#setting-link-colors")).toBeChecked();
