@@ -1049,7 +1049,7 @@ body { font-family: Inter, "Segoe UI Variable", "Segoe UI", Arial, sans-serif; }
 .library-banner h2 { max-width: 620px; font-size: clamp(20px, 2.4vw, 27px); letter-spacing: -.5px; }
 .library-banner .eyebrow, .eyebrow { display: block; margin-bottom: 9px; color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: 1.6px; }
 .welcome-wordmark { width: min(190px, 25%); max-height: 70px; object-fit: contain; }
-:root[data-theme="light"] .welcome-wordmark { filter: brightness(.15); }
+
 .settings-card { box-shadow: 0 8px 28px #0000000a; }
 .settings-card h2 { margin: 3px 0 19px; font-size: 19px; letter-spacing: -.3px; }
 .form-group { margin-bottom: 19px; }
