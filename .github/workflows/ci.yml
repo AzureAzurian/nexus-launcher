@@ -89,7 +89,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path src-tauri/icons | Out-Null
-          Invoke-WebRequest -Uri "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Profile_photo_placeholder_square.svg/500px-Profile_photo_placeholder_square.svg.png" -OutFile "src-tauri/icons/placeholder.png"
+          Invoke-WebRequest -Uri "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Profile_photo_placeholder_square.svg/500px-Profile_photo_placeholder_square.svg.png" -OutFile "src-tauri/icons/placeholder.png"
 
       - name: Generate Windows icon from the downloaded placeholder
         run: |
