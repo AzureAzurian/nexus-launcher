@@ -102,7 +102,7 @@ test("startup screen uses the saved theme and dismisses when initialization comp
 });
 
 test("startup screen reports an application module startup failure", async ({ page }) => {
-  await page.route("**/src/app.js**", route => route.fulfill({
+  await page.route("**/app.js**", route => route.fulfill({
     status: 200,
     contentType: "text/javascript",
     body: 'throw new Error("Simulated startup failure");'
